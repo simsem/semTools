@@ -1,12 +1,12 @@
 ### Ylenio Longo & Terrence D. Jorgensen
-### Last updated: 31 January 2023
+### Last updated: 14 December 2026
 
 ##' Assessing Discriminant Validity using Heterotrait--Monotrait Ratio
 ##'
 ##' This function assesses discriminant validity through the
-##' heterotrait-monotrait ratio (HTMT) of the correlations (Henseler, Ringlet &
-##' Sarstedt, 2015). Specifically, it assesses the arithmetic (Henseler et al.,
-##' ) or geometric (Roemer et al., 2021) mean correlation
+##' heterotrait-monotrait ratio (HTMT) of the correlations (Henseler et al.,
+##' 2015). Specifically, it assesses the arithmetic (Henseler et al., 2015)
+##' or geometric (Roemer et al., 2021) mean correlation
 ##' among indicators across constructs (i.e. heterotrait--heteromethod
 ##' correlations) relative to the geometric-mean correlation among indicators
 ##' within the same construct (i.e. monotrait--heteromethod correlations).
@@ -92,8 +92,8 @@ htmt <- function(model, data = NULL, sample.cov = NULL, missing = "listwise",
     var[[i]] <- model$rhs[which(model$lhs %in% factors[i])]
   }
   varnames <- c(unlist(var))
-  if(!is.null(data)) { # if data
-    if(any(! varnames %in% colnames(data))) {
+  if (!is.null(data)) { # if data
+    if (any(! varnames %in% colnames(data))) {
       absent.vars <- which(! varnames %in% colnames(data))
       stop("Missing observed variables in the dataset: ",
            paste(varnames[absent.vars], collapse = " "))
@@ -108,12 +108,7 @@ htmt <- function(model, data = NULL, sample.cov = NULL, missing = "listwise",
       stop("Missing observed variables in the covariance or correlation matrix: ",
            paste(varnames[absent.vars], collapse = " "))
     }
-    diagR <- diag(sample.cov)
-    if (max(diagR) != 1 & min(diagR) != 1) { #if covariance matrix
-      R <- cov2cor(sample.cov[varnames, varnames])
-    } else { # if correlation matrix
-      R <- sample.cov[varnames, varnames]
-    }
+    R <- cov2cor(sample.cov[varnames, varnames])
   }
   if (absolute || htmt2) {
     R <- abs(R)

@@ -43,9 +43,9 @@ between each pair of factors.
 }
 \description{
 This function assesses discriminant validity through the
-heterotrait-monotrait ratio (HTMT) of the correlations (Henseler, Ringlet &
-Sarstedt, 2015). Specifically, it assesses the arithmetic (Henseler et al.,
-) or geometric (Roemer et al., 2021) mean correlation
+heterotrait-monotrait ratio (HTMT) of the correlations (Henseler et al.,
+2015). Specifically, it assesses the arithmetic (Henseler et al., 2015)
+or geometric (Roemer et al., 2021) mean correlation
 among indicators across constructs (i.e. heterotrait--heteromethod
 correlations) relative to the geometric-mean correlation among indicators
 within the same construct (i.e. monotrait--heteromethod correlations).
