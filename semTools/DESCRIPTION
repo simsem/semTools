@@ -47,4 +47,4 @@ URL: https://github.com/simsem/semTools/wiki
 BugReports: https://github.com/simsem/semTools/issues
 Date: 2026-10-08
 Roxygen: list(old_usage=TRUE, markdown=TRUE)
-Config/roxygen2/version: 8.1.0
+Config/roxygen2/version: 8.1.2
